@@ -11,12 +11,14 @@ const START_SECONDS = 4;
 const PLAY_SECONDS = 34;
 const BREATHE_SECONDS = 7;
 
-/** Turn every piece toward its resting place for `seconds` at puzzle pace. */
-function autopilot(world, seconds) {
+/** Turn every piece toward its resting place, stopping once the puzzle
+ * is `target` settled (or after `seconds`, whichever comes first), so
+ * the play scene shows the session part-way through, not finished. */
+function autopilot(world, seconds, target) {
   const steps = Math.round(seconds / STEP);
   for (let index = 0; index < steps; index += 1) {
     const settled = world.autopilotStep(STEP);
-    if (settled) break;
+    if (settled || world.state.progress >= target) break;
   }
 }
 
@@ -27,10 +29,10 @@ export function stageShot(name, world) {
     return { screen: SCREEN_TITLE };
   }
   if (name === 'end') {
-    autopilot(world, 240);
+    autopilot(world, 240, 1);
     for (let index = 0; index < BREATHE_SECONDS / STEP; index += 1) world.breatheStep(STEP);
     return { screen: SCREEN_BREATHE };
   }
-  autopilot(world, PLAY_SECONDS);
+  autopilot(world, 120, 0.55);
   return { screen: SCREEN_PLAY };
 }
