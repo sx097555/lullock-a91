@@ -148,9 +148,7 @@ export function createRenderer(canvas) {
     ctx.globalAlpha = 1;
   }
 
-  function drawBreathe(state, w, h) {
-    const cx = w / 2;
-    const cy = h / 2 - 10;
+  function drawBreathe(state, cx, cy) {
     const cycle = CONFIG.breatheIn + CONFIG.breatheOut;
     const t = state.breatheT % cycle;
     const breathingIn = t < CONFIG.breatheIn;
@@ -189,7 +187,7 @@ export function createRenderer(canvas) {
       const { cx, cy } = centre(canvas);
       drawPuzzle(ctx, state, cx, cy);
       drawDim(state, screen, w, h);
-      if (screen === SCREEN_BREATHE) drawBreathe(state, w, h);
+      if (screen === SCREEN_BREATHE) drawBreathe(state, cx, cy);
       else drawHud(state, screen, w, h);
     },
     pick(x, y, state) {
